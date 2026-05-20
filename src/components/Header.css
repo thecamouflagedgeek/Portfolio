@@ -1,0 +1,83 @@
+/* === HEADER STYLES === */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent; /* removed blue tint */
+  z-index: 9999;
+}
+
+/* Scrolled effect */
+.header.scrolled {
+  background: transparent; /* remains transparent on scroll */
+}
+
+/* Logo styling */
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1.5px;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+}
+
+/* Navigation styling */
+.nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* Animated underline */
+.nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #facc15;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover {
+  color: #facc15;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .nav {
+    gap: 1rem;
+  }
+
+  .nav a {
+    font-size: 0.9rem;
+  }
+}
