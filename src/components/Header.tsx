@@ -21,11 +21,6 @@ export default function Header() {
           <a href="/" className="ds-logo">
             HS.
           </a>
-
-          <div className="ds-status">
-            <span className="ds-status__dot" />
-            <span className="ds-status__text">SYSTEM ONLINE</span>
-          </div>
         </div>
 
         {/* CENTER */}

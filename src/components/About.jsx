@@ -2,121 +2,94 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import profilePic from "../assets/hazel.jpeg";
 const TIMELINE = [
-  {
-    year: "2010 — 2020",
-    era: "Early Years",
-    title: "Curiosity Before Direction",
-    body: "Spent most of my childhood questioning how things worked — gadgets, systems, websites, electronics, even stage setups during school events. I was always drawn towards creativity, astronomy, public speaking, and technology long before I knew those interests could actually become a career path.",
-    accent: "#f472b6",
-    icon: "◈",
-    side: "left",
-  },
 
-  {
-    year: "2020 — 2021",
-    era: "School",
-    title: "The Shift Towards Engineering",
-    body: "Started taking technology more seriously during high school. Explored programming fundamentals, digital tools, design platforms, and analytical problem-solving while preparing for engineering entrance exams. Around this time, I also became deeply involved in communication, presentations, and public speaking.",
-    accent: "#a78bfa",
-    icon: "△",
-    side: "right",
-  },
+{
+year:"2010 — 2020",
+era:"Early Years",
+title:"Curiosity Before Direction",
+body:"Developed an early curiosity for systems, technology, design, and problem-solving. Spent years exploring how devices, websites, electronics, and creative systems functioned while building strong foundations in communication, creativity, and analytical thinking.",
+accent:"#f472b6",
+side:"left"
+},
 
-  {
-    year: "2022",
-    era: "CRCE — Year 1",
-    title: "Entering ECS at CRCE",
-    body: "Joined Fr. Conceição Rodrigues College of Engineering as an Electronics and Communication Systems student. Stepped into a completely new environment and quickly became involved in technical communities, events, creative teams, and interdisciplinary activities instead of limiting myself to just academics.",
-    accent: "#60a5fa",
-    icon: "▣",
-    side: "left",
-  },
+{
+year:"2020 — 2021",
+era:"School",
+title:"The Shift Towards Engineering",
+body:"Began approaching technology with greater structure by exploring programming fundamentals, digital tools, logical reasoning, and problem-solving while preparing for engineering entrance examinations. Simultaneously developed strong communication and presentation skills.",
+accent:"#a78bfa",
+side:"right"
+},
 
-  {
-    year: "2022 — Present",
-    era: "College Life",
-    title: "Building Beyond the Classroom",
-    body: "Worked on projects across software, AI, IoT, embedded systems, and frontend development while simultaneously participating in hackathons, technical competitions, innovation programs, and collaborative communities. College became less about grades and more about building real capability.",
-    accent: "#38bdf8",
-    icon: "✦",
-    side: "right",
-  },
+{
+year:"2023",
+era:"Freshman Year",
+title:"Entering ECS at CRCE",
+body:"Started pursuing Electronics and Communication Systems while actively participating beyond academics through technical communities, events, interdisciplinary activities, and collaborative learning environments that shaped both technical and leadership skills.",
+accent:"#60a5fa",
+side:"left"
+},
 
-  {
-    year: "Jun 2023 — Jul 2023",
-    era: "Internship",
-    title: "Learnyard",
-    subtitle: "Digital Marketing Intern",
-    body: "Worked on branding, outreach strategy, audience engagement, and communication-focused execution. This phase taught me how storytelling, psychology, and presentation directly influence how products and ideas are perceived.",
-    accent: "#34d399",
-    icon: "◌",
-    side: "left",
-  },
+{
+year:"Jun 2023 — Jul 2023",
+era:"Internship",
+title:"Learnyard",
+subtitle:"Digital Marketing Intern",
+body:"Worked on branding, communication strategy, audience engagement, and digital outreach initiatives. This experience provided practical exposure to how storytelling, user psychology, and communication influence product growth and engagement.",
+accent:"#34d399",
+side:"right"
+},
 
-  {
-    year: "2023",
-    era: "Projects & Exploration",
-    title: "Turning Ideas Into Systems",
-    body: "Started building more serious technical projects involving full-stack development, APIs, system design, AI-based workflows, and frontend architecture. This was also the phase where I realized I genuinely enjoy designing how entire systems function together — not just writing isolated code.",
-    accent: "#818cf8",
-    icon: "◆",
-    side: "right",
-  },
+{
+year:"Jan 2024 — Mar 2024",
+era:"Leadership & Creativity",
+title:"Praadhva",
+subtitle:"Senior Content Writing & Social Media Manager",
+body:"Led content strategy, branding initiatives, communication workflows, and platform management activities while balancing technical academics, strengthening skills across leadership, coordination, and strategic communication.",
+accent:"#fb7185",
+side:"left"
+},
 
-  {
-    year: "Jan 2024 — Mar 2024",
-    era: "Leadership & Creativity",
-    title: "Praadhva",
-    subtitle: "Sr. Content Writing & Social Media Manager",
-    body: "Handled communication strategy, content direction, branding, and platform management while balancing technical academics simultaneously. Learned how strong communication can shape identity, visibility, and impact just as much as technical execution.",
-    accent: "#fb7185",
-    icon: "▤",
-    side: "left",
-  },
+{
+year:"2024 — Present",
+era:"Hackathons & Innovation",
+title:"Learning Through Pressure",
+body:"Participated extensively in hackathons, innovation challenges, and technical competitions while building solutions across artificial intelligence, IoT systems, anomaly detection, sanitation technology, and socially impactful engineering problems.",
+accent:"#fbbf24",
+side:"right"
+},
 
-  {
-    year: "2024 — Present",
-    era: "Hackathons & Innovation",
-    title: "Learning Through Pressure",
-    body: "Actively participated in hackathons, innovation challenges, technical competitions, and collaborative problem-solving environments. Worked on ideas involving AI, anomaly detection, sanitation technology, IoT systems, social-impact engineering, and intelligent platforms designed around real-world problems.",
-    accent: "#fbbf24",
-    icon: "⟡",
-    side: "right",
-  },
+{
+year:"2025",
+era:"Industry Experience",
+title:"Hirenotch Consultancy Services",
+subtitle:"Web Development & Design Intern",
+body:"Worked on responsive frontend systems, deployment pipelines, UI/UX improvements, and practical implementation workflows while gaining hands-on experience in real-world client-facing software development environments.",
+accent:"#38bdf8",
+side:"left"
+},
 
-  {
-    year: "2025",
-    era: "Industry Experience",
-    title: "Hirenotch Consultancy Services",
-    subtitle: "Web Development & Design Intern",
-    body: "Worked on frontend systems, deployment workflows, responsive interfaces, UI/UX improvements, and practical implementation pipelines while learning how real client-facing development differs from classroom projects.",
-    accent: "#38bdf8",
-    icon: "▢",
-    side: "left",
-  },
+{
+year:"2026 — Present",
+era:"Research & Growth",
+title:"Chanakya Program • TIH IIT Bombay",
+subtitle:"Research & Innovation Ecosystem",
+body:"Currently working within a research-driven ecosystem focused on innovation, advanced problem-solving, AI-integrated systems, interdisciplinary engineering, and scalable technology development.",
+accent:"#22c55e",
+side:"right"
+},
 
-  {
-    year: "2025 — Present",
-    era: "Research & Growth",
-    title: "Chanakya Program • TIH IIT Bombay",
-    subtitle: "Research & Innovation Ecosystem",
-    body: "Currently exploring research-driven innovation, advanced technical problem-solving, AI-integrated systems, and interdisciplinary engineering while working in a high-impact ecosystem focused on practical technological advancement and scalable thinking.",
-    accent: "#22c55e",
-    icon: "◉",
-    side: "right",
-  },
+{
+year:"Now",
+era:"Current Mindset",
+title:"Still Building",
+body:"Focused on strengthening expertise across software engineering, embedded systems, artificial intelligence, backend development, and product thinking while continuously building practical systems designed for meaningful real-world impact.",
+accent:"#38bdf8",
+icon:"→",
+side:"left"
+}
 
-  {
-    year: "Now",
-    era: "Current Mindset",
-    title: "Still Building",
-    body: "Right now, I'm focused on becoming stronger across software, embedded systems, AI-driven technologies, communication, and product thinking — while continuing to build projects that feel meaningful, ambitious, and technically real. Still learning. Still experimenting. Still shipping.",
-    accent: "#38bdf8",
-    icon: "→",
-    side: "left",
-  },
 ];
-
 const SKILLS = [
     {
   cat: "AI & Data",
@@ -169,30 +142,35 @@ const SKILLS = [
 ];
 
 const NUMBERS = [
-  {
-    val: "10+",
-    label: "Projects Built",
-    sub: "from AI systems to full-stack apps",
-    accent: "#38bdf8"
-  },
-  {
-    val: "4+",
-    label: "Hackathons & Competitions",
-    sub: "including national-level participation",
-    accent: "#818cf8"
-  },
-  {
-    val: "3",
-    label: "Domains Explored",
-    sub: "software, AI, electronics",
-    accent: "#34d399"
-  },
-  {
-    val: "∞",
-    label: "Ideas in Notes App",
-    sub: "most started at 1am",
-    accent: "#f472b6"
-  },
+
+{
+val:"15+",
+label:"Projects Developed",
+sub:"AI systems, full-stack platforms, IoT solutions",
+accent:"#38bdf8"
+},
+
+{
+val:"5+",
+label:"Hackathons & Competitions",
+sub:"innovation challenges and technical events",
+accent:"#818cf8"
+},
+
+{
+val:"3",
+label:"Core Domains",
+sub:"software engineering, AI, electronics",
+accent:"#34d399"
+},
+
+{
+val:"2+",
+label:"Industry Experiences",
+sub:"internships and research ecosystems",
+accent:"#f472b6"
+}
+
 ];
 
 /* ════════════════ UTILITY SHAPES (shared visual language) ════════════════ */
@@ -496,16 +474,6 @@ export default function About() {
 
         {/* LEFT: Identity */}
         <div className="hero-left">
-
-          <div className="h-badge" style={{opacity:0}}>
-            <WSq sz={10} style={{marginRight:9,flexShrink:0}}/>
-            <div className="glass-tag">
-              <div className="glass-shimmer"/>
-              <span>About Me / 2025</span>
-              <BSq sz={8} c="#38bdf8" style={{marginLeft:9,flexShrink:0}}/>
-            </div>
-          </div>
-
           <div className="h-roles" style={{opacity:0}}>
             {[
               [
@@ -523,17 +491,27 @@ export default function About() {
           </div>
 
           <p className="h-bio" style={{opacity:0}}>
-            I build across the line where software, electronics, and design collide.Most of my ideas start with one question:“What real problem can this solve?”
-          </p>
-          <p className="h-bio" style={{opacity:0}}>
-             From AI-based defect detection systems and credit-risk intelligence platforms
-  to IoT healthcare concepts and full-stack web applications, I love building systems that feel ambitious, practical, and slightly insane.
-          </p>
-          <p className="h-bio" style={{opacity:0}}>I’m currently exploring embedded systems, machine learning, backend engineering,
-  and intelligent product design while surviving hackathons, internships,
-  debugging sessions at 2am, and way too many open Chrome tabs.
-          </p>
+I build at the intersection of software engineering, electronics,
+artificial intelligence, and product design to create systems that
+solve practical problems.
+</p>
 
+<p className="h-bio" style={{opacity:0}}>
+Most projects I work on begin with a simple question:
+“How can technology create measurable impact?”
+</p>
+
+<p className="h-bio" style={{opacity:0}}>
+From AI-powered defect detection systems and credit risk intelligence
+platforms to IoT healthcare concepts and full-stack applications,
+I enjoy building technically challenging systems with real-world utility.
+</p>
+
+<p className="h-bio" style={{opacity:0}}>
+Currently exploring embedded systems, machine learning,
+backend engineering, and intelligent product design while continuing
+to build, experiment, and ship meaningful solutions.
+</p>
           {/* Quick stats */}
           <div className="h-stats">
             {NUMBERS.map((n, i) => (
@@ -629,9 +607,10 @@ export default function About() {
           <div className="quote-mark">"</div>
           <blockquote className="quote-text">
             <blockquote className="quote-text">
-  I don’t want to just write code.
-  I want to build systems that people actually use,
-  remember, and depend on.
+
+I aspire to build systems that are not only technically strong,
+but meaningful enough that people rely on them every day.
+
 </blockquote>
           </blockquote>
           <p className="quote-attr">— something I'm working every day to earn</p>
@@ -644,6 +623,46 @@ export default function About() {
           <Checker sz={32} c="#38bdf8" style={{position:"absolute",bottom:-14,left:80}}/>
         </div>
       </section>
+
+      <section className="drive-sec">
+
+<div className="sec-head">
+
+<div className="glass-tag sec-tag">
+
+<div className="glass-shimmer"/>
+
+<span>What Drives Me</span>
+
+</div>
+
+<p className="sec-sub">
+The mindset behind everything I build
+</p>
+
+</div>
+
+<div className="drive-box">
+
+<p>
+
+I enjoy solving problems that exist between multiple domains —
+where software meets hardware, where artificial intelligence
+meets human problems, and where engineering extends beyond
+theoretical concepts into practical systems.
+
+</p>
+
+<p>
+
+My long-term goal is to build scalable systems that combine
+technical depth, strong design thinking, and meaningful utility.
+
+</p>
+
+</div>
+
+</section>
 
       {/* ══════════════════════════════
           CTA
@@ -1205,6 +1224,54 @@ export default function About() {
         .q-corner--tr { top:16px; right:16px; border-width:1.5px 1.5px 0 0; }
         .q-corner--bl { bottom:16px; left:16px; border-width:0 0 1.5px 1.5px; }
         .q-corner--br { bottom:16px; right:16px; border-width:0 1.5px 1.5px 0; }
+
+        .drive-sec{
+
+position:relative;
+z-index:5;
+
+padding:90px 8vw;
+
+border-top:1px solid var(--bd);
+
+}
+
+.drive-box{
+
+max-width:900px;
+
+padding:40px;
+
+border-radius:14px;
+
+background:
+linear-gradient(
+145deg,
+rgba(4,12,48,.92),
+rgba(2,6,26,.97)
+);
+
+border:1px solid rgba(48,98,220,.2);
+
+}
+
+.drive-box p{
+
+font-size:1rem;
+
+line-height:1.9;
+
+color:rgba(172,208,255,.72);
+
+margin-bottom:20px;
+
+}
+
+.drive-box p:last-child{
+
+margin-bottom:0;
+
+}
 
         /* ═══════════════════════════
            CTA
